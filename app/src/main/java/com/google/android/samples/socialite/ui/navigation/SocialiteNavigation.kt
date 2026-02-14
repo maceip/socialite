@@ -20,6 +20,7 @@ import android.os.Parcelable
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Icon
@@ -49,6 +50,10 @@ sealed interface Pane : Parcelable {
     @Parcelize
     @Serializable
     data object Settings : Pane
+
+    @Parcelize
+    @Serializable
+    data object WalkieTalkie : Pane
 
     @Parcelize
     @Serializable
@@ -97,6 +102,11 @@ enum class TopLevelDestination(
         pane = Pane.ChatsList,
         label = R.string.chats,
         imageVector = Icons.Outlined.ChatBubbleOutline,
+    ),
+    Walkie(
+        pane = Pane.WalkieTalkie,
+        label = R.string.walkie,
+        imageVector = Icons.Outlined.Mic,
     ),
     Settings(
         pane = Pane.Settings,

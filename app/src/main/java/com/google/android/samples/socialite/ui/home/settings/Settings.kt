@@ -23,14 +23,21 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.samples.socialite.R
@@ -55,6 +62,22 @@ fun Settings(
         LazyColumn(
             contentPadding = contentPadding,
         ) {
+            item {
+                val hubUrl by viewModel.hubUrlFlow.collectAsState(initial = "")
+                var hubUrlInput by remember(hubUrl) { mutableStateOf(hubUrl) }
+                Box(modifier = Modifier.padding(32.dp)) {
+                    OutlinedTextField(
+                        value = hubUrlInput,
+                        onValueChange = { hubUrlInput = it },
+                        label = { Text(stringResource(R.string.hub_url_setting)) },
+                        placeholder = { Text(stringResource(R.string.hub_url_hint)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        onFocusChanged = { if (!it.isFocused && hubUrlInput != hubUrl) viewModel.setHubUrl(hubUrlInput) },
+                    )
+                }
+            }
             item {
                 Box(modifier = Modifier.padding(32.dp)) {
                     Button(

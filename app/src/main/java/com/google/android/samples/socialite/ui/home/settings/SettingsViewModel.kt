@@ -22,6 +22,7 @@ import androidx.core.performance.DevicePerformance
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.samples.socialite.data.DatabaseManager
+import com.google.android.samples.socialite.data.hyperflow.HubUrlProvider
 import com.google.android.samples.socialite.repository.ChatRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -35,6 +36,7 @@ class SettingsViewModel @Inject constructor(
     @ApplicationContext private val application: Context,
     private val repository: ChatRepository,
     private val databaseManager: DatabaseManager,
+    private val hubUrlProvider: HubUrlProvider,
     devicePerformance: DevicePerformance,
 ) : ViewModel() {
     val mediaPerformanceClass = devicePerformance.mediaPerformanceClass
@@ -54,6 +56,13 @@ class SettingsViewModel @Inject constructor(
     }
 
     val isBotEnabledFlow = repository.isBotEnabled
+    val hubUrlFlow = hubUrlProvider.hubUrlFlow
+
+    fun setHubUrl(url: String) {
+        viewModelScope.launch {
+            hubUrlProvider.setHubUrl(url)
+        }
+    }
 
     fun toggleChatbot() {
         viewModelScope.launch {

@@ -61,6 +61,7 @@ import com.google.android.samples.socialite.ui.home.settings.Settings
 import com.google.android.samples.socialite.ui.home.timeline.Timeline
 import com.google.android.samples.socialite.ui.metadata.screens.MetadataInspector
 import com.google.android.samples.socialite.ui.navigation.Pane
+import com.google.android.samples.socialite.ui.walkie.WalkieScreen
 import com.google.android.samples.socialite.ui.navigation.SocialiteNavSuite
 import com.google.android.samples.socialite.ui.navigation.TopLevelDestination
 import com.google.android.samples.socialite.ui.photopicker.navigation.PhotoPickerRoute
@@ -143,6 +144,10 @@ fun MainNavigation(
 
                             is Pane.Settings -> NavEntry(backStackKey) {
                                 Settings(Modifier.fillMaxSize())
+                            }
+
+                            is Pane.WalkieTalkie -> NavEntry(backStackKey) {
+                                WalkieScreen(Modifier.fillMaxSize())
                             }
 
                             is Pane.ChatsList -> NavEntry(
